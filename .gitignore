@@ -1,6 +1,9 @@
 node_modules/
 dist/
 .vercel/
-ios/
-android/
 .DS_Store
+
+# Native projects are source and are committed. Capacitor's own ios/.gitignore
+# already excludes the regenerated web copy (App/App/public), build output and
+# xcuserdata. Android is not a shipping target yet.
+android/

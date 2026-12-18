@@ -33,6 +33,15 @@
          .is-desktop-app, so the class and the stylesheet can never disagree
          about which layout is in force. -->
     <script>
+        // NATIVE ACTIVATION (iOS/Android). Capacitor's bridge is injected at
+        // document-start too, so web-only chrome (fullscreen) is hidden before
+        // first paint instead of flashing in and disappearing.
+        (function () {
+            var c = window.Capacitor;
+            if (c && typeof c.isNativePlatform === 'function' && c.isNativePlatform()) {
+                document.documentElement.classList.add('is-native-app');
+            }
+        })();
         (function () {
             if (!window.bjDesktop) return;
             document.documentElement.classList.add('is-desktop-app');
@@ -520,6 +529,7 @@
     <script defer src="/js/blackjack/strategy-data.js"></script>
     <script defer src="/js/blackjack/count.js"></script>
     <script defer src="/js/blackjack/strategy-engine.js"></script>
+    <script defer src="/js/blackjack/native.js"></script>
     <script defer src="/js/blackjack/persistence.js"></script>
     <!-- mastery.js before gamification.js: gamification captures BJ.Mastery at
          module-load time (same pattern it uses for BJ.Storage), so loading it

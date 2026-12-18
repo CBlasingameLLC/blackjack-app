@@ -56,10 +56,6 @@
             // reached when `cards.length` falls to this index.
             this.cutCardIndex = Math.floor(this.cards.length * (1 - Rules.penetration));
             this.needsShuffle = false;
-
-            if (typeof console !== 'undefined') {
-                console.log(`Shoe active. ${this.cards.length} cards shuffled.`);
-            }
         }
 
         draw() {
