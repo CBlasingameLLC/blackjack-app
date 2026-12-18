@@ -444,9 +444,7 @@
                 var isFullscreen = !!(doc.fullscreenElement || doc.webkitFullscreenElement);
 
                 if (!isFullscreen && requestFS) {
-                    requestFS.call(docEl).catch(function (err) {
-                        if (typeof console !== 'undefined') console.log('Fullscreen denied by browser.', err);
-                    });
+                    requestFS.call(docEl).catch(function () { /* denied by browser */ });
                     UI.btnFullscreen.innerHTML = '<i class="icon solid fa-compress"></i>';
                 } else if (isFullscreen && cancelFS) {
                     cancelFS.call(doc);

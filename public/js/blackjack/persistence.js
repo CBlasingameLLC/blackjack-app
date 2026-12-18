@@ -166,7 +166,11 @@
         set(key, value) {
             if (!hasLocalStorage()) return false;
             try {
-                localStorage.setItem(KEY_PREFIX + key, JSON.stringify(value));
+                const raw = JSON.stringify(value);
+                localStorage.setItem(KEY_PREFIX + key, raw);
+                // iOS: copy to Preferences so a WebView storage eviction can't
+                // wipe progress (see native.js). No-op everywhere else.
+                if (BJ.Native) BJ.Native.mirror(KEY_PREFIX + key, raw);
                 return true;
             } catch (err) {
                 return false;

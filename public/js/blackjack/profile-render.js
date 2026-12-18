@@ -141,6 +141,11 @@
             container.appendChild(buildChallengeSection());
             container.appendChild(buildAchievementsSection());
 
+            // Stated in-app (and in App Review notes) so the simulated
+            // bankroll is never mistaken for wagering.
+            container.appendChild(el('p', 'stats-note profile-disclaimer',
+                'Training tool. No real-money wagering, no prizes, and chips have no cash value.'));
+
             return true;
         }
     };

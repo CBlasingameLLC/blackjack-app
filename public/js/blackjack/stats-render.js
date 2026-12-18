@@ -322,9 +322,11 @@
         var btn = el('button', 'stats-clear-history-btn', 'Clear History');
         btn.type = 'button';
         btn.addEventListener('click', function () {
-            var confirmed = (typeof window !== 'undefined' && typeof window.confirm === 'function')
-                ? window.confirm('This permanently deletes your lifetime accuracy, mistake log, and hand history from this device. Continue?')
-                : false;
+            var msg = 'This permanently deletes your lifetime accuracy, mistake log, and hand history from this device. Continue?';
+            var ask = (BJ.Native && BJ.Native.confirm)
+                ? BJ.Native.confirm(msg, { title: 'Clear History?', okTitle: 'Clear' })
+                : Promise.resolve(typeof window !== 'undefined' && typeof window.confirm === 'function' && window.confirm(msg));
+            ask.then(function (confirmed) {
             if (!confirmed) return;
 
             // Reset via persistence.js's own default shape rather than a
@@ -336,6 +338,7 @@
             Storage.set('accuracy_history', []);
 
             if (typeof onCleared === 'function') onCleared();
+            });
         });
         return btn;
     }

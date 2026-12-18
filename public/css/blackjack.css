@@ -2440,3 +2440,7 @@ body {
 }
 .edge-form__btn { font-size: 0.74em; padding: 0.45em 0.8em; }
 .edge-form__error { grid-column: 1 / -1; margin: 0; font-size: 0.7em; color: var(--loss); min-height: 1em; }
+
+/* --- Native (Capacitor) build: hide browser-only controls --- */
+.is-native-app #btn-fullscreen { display: none; }
+.profile-disclaimer { text-align: center; margin: 1.5em 0 0.5em; }

@@ -52,9 +52,7 @@
                     .then((response) => response.arrayBuffer())
                     .then((arrayBuffer) => this.context.decodeAudioData(arrayBuffer))
                     .then((audioBuffer) => { this.buffers[key] = audioBuffer; })
-                    .catch((err) => {
-                        if (typeof console !== 'undefined') console.log(`Audio load error for ${key}:`, err);
-                    });
+                    .catch(() => { /* asset missing or undecodable: that cue stays silent */ });
             }
         },
 
